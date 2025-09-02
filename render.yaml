@@ -1,0 +1,33 @@
+services:
+  - type: web
+    name: email-management-system
+    env: node
+    buildCommand: npm run render-build
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        value: file:/tmp/custom.db
+      - key: NPM_CONFIG_PRODUCTION
+        value: "false"
+      - key: NPM_CONFIG_LOGLEVEL
+        value: "warn"
+      - key: PORT
+        value: "3000"
+    disk:
+      name: tmp
+      mountPath: /tmp
+      sizeGB: 1
+    healthCheck:
+      path: /api/health
+      initialDelaySeconds: 60
+      periodSeconds: 30
+      timeoutSeconds: 10
+      successThreshold: 1
+      failureThreshold: 3
+    scaling:
+      minInstances: 1
+      maxInstances: 1
+      targetMemoryPercent: 70
+      targetCPUPercent: 80
